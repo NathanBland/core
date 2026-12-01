@@ -12,15 +12,15 @@ passport.use('twitter', new OAuthStrategy({
   consumerKey: config.twitter.TWITTER_CONSUMER_KEY,
   consumerSecret: config.twitter.TWITTER_CONSUMER_SECRET,
   callbackURL: config.twitter.callbackURL
-}, (token, tokenSecret, profile, done) => {
-  User.findOrCreate({
-    'twitter.id': profile.id
-  }, (err, user) => {
-    if (err) {
-      return done(err)
-    }
+}, async (token, tokenSecret, profile, done) => {
+  try {
+    const {doc: user} = await User.findOrCreate({
+      'twitter.id': profile.id
+    })
     return done(null, user)
-  })
+  } catch (err) {
+    return done(err)
+  }
 }))
 
 router.get('/', passport.authenticate('twitter'))
