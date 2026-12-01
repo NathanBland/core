@@ -10,6 +10,9 @@
   },
   "author": "Nathan Bland",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "connect-mongo": "^5.1.0",
@@ -19,6 +22,7 @@
     "express-session": "^1.19.0",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
+    "mongodb": "~6.20.0",
     "mongoose": "^8.24.12",
     "mongoose-findorcreate": "^4.0.0",
     "morgan": "^1.12.1",
@@ -31,5 +35,11 @@
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
     "nodemon": "^3.1.14"
+  },
+  "overrides": {
+    "mongodb": "$mongodb",
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
