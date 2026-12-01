@@ -2,6 +2,7 @@ const router = require('express').Router()
 const User = require('../../models/User')
 const validator = require('validator')
 const escapeFields = require('../../lib/escapeFields')
+const sortOrder = require('../../lib/sortOrder')
 
 router.get('/', async (req, res, next) => {
   const pageSize = 20
@@ -11,7 +12,7 @@ router.get('/', async (req, res, next) => {
   const sortBy = escpQuery.sortBy || 'username'
   const orderBy = escpQuery.orderBy || 'asc'
   const sortQuery = {
-    [sortBy]: orderBy
+    [sortBy]: sortOrder(orderBy)
   }
   const filterQuery = {
     username: new RegExp(filter, 'i')

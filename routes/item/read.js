@@ -2,6 +2,7 @@ const router = require('express').Router()
 const Item = require('../../models/Item')
 const validator = require('validator')
 const escapeFields = require('../../lib/escapeFields')
+const sortOrder = require('../../lib/sortOrder')
 
 router.get('/', async (req, res, next) => {
   const pageSize = 20
@@ -12,7 +13,7 @@ router.get('/', async (req, res, next) => {
   const sortBy = escpQuery.sortBy || 'createdAt'
   const orderBy = escpQuery.orderBy || 'asc'
   const sortQuery = {
-    [sortBy]: orderBy
+    [sortBy]: sortOrder(orderBy)
   }
   let filterQuery = {}
   if (filter.length > 0) {

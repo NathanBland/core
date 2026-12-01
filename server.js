@@ -56,11 +56,14 @@ app.get('/', (req, res) => {
 
 // Express 5 forwards rejected promises from async handlers here.
 app.use((err, req, res, next) => {
-  console.log('unhandled error:', err)
+  const status = err.status || err.statusCode || 500
+  if (status >= 500) {
+    console.log('unhandled error:', err)
+  }
   if (res.headersSent) {
     return next(err)
   }
-  return res.status(err.status || 500).json({msg: err.expose ? err.message : 'Internal server error'})
+  return res.status(status).json({msg: err.expose ? err.message : 'Internal server error'})
 })
 
 server.listen(port)
