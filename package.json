@@ -16,7 +16,7 @@
     "cookie-parser": "^1.4.3",
     "express": "^5.3.0",
     "express-session": "^1.15.6",
-    "helmet": "^3.21.1",
+    "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.24.12",
     "mongoose-findorcreate": "^4.0.0",
