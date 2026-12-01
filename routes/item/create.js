@@ -1,6 +1,6 @@
 const router = require('express').Router()
 const Item = require('../../models/Item')
-const uuid = require('uuid/v4')
+const {randomUUID: uuid} = require('node:crypto')
 const validator = require('validator')
 const escapeFields = require('../../lib/escapeFields')
 

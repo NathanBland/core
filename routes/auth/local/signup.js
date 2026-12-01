@@ -1,5 +1,5 @@
 const router = require('express').Router()
-const uuid = require('uuid/v4')
+const {randomUUID: uuid} = require('node:crypto')
 const validator = require('validator')
 const {setAuthCookie} = require('../../../lib/authCookie')
 

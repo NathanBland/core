@@ -1,6 +1,6 @@
 const router = require('express').Router()
 const User = require('../../models/User')
-const uuid = require('uuid/v4')
+const {randomUUID: uuid} = require('node:crypto')
 const validator = require('validator')
 
 router.post('/', async (req, res, next) => {

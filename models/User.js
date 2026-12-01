@@ -1,11 +1,11 @@
 const mongoose = require('mongoose')
-const uuid = require('uuid/v4')
+const {randomUUID: uuid} = require('node:crypto')
 const findOrCreate = require('mongoose-findorcreate')
 
 const User = new mongoose.Schema({
   _id: {
     type: String,
-    default: uuid()
+    default: () => uuid()
   },
   username: String,
   twitterId: String,
