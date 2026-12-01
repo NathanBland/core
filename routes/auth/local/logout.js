@@ -1,7 +1,7 @@
 const router = require('express').Router()
 const Blacklist = require('../../../models/Blacklist')
 const jwt = require('jsonwebtoken')
-const cookie = require('cookie')
+const {parseCookie} = require('cookie')
 const tokenSecret = process.env.tokenSecret || 'please set a real secret in proudction'
 
 const verifyJwt = token => new Promise((resolve, reject) => {
@@ -14,7 +14,7 @@ router.post('/', async (req, res, next) => {
       user: 'Unauthorized'
     })
   }
-  const userJwt = cookie.parse(req.headers.cookies || req.headers.cookie).Authorization
+  const userJwt = parseCookie(req.headers.cookies || req.headers.cookie).Authorization
   let plainToken
   try {
     plainToken = await verifyJwt(userJwt)

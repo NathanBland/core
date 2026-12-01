@@ -1,6 +1,6 @@
 const router = require('express').Router()
 const jwt = require('jsonwebtoken')
-const cookie = require('cookie')
+const {parseCookie} = require('cookie')
 const Blacklist = require('../../models/Blacklist')
 const tokenSecret = process.env.tokenSecret || 'please set a real secret in proudction'
 
@@ -20,7 +20,7 @@ router.use(async (req, res, next) => {
   if (req.user) {
     return next()
   }
-  const userJwt = cookie.parse(req.headers.cookies || req.headers.cookie).Authorization
+  const userJwt = parseCookie(req.headers.cookies || req.headers.cookie).Authorization
   if (!userJwt) {
     return res.status(401).json({msg: 'Unauthorized'})
   }
