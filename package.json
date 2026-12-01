@@ -11,11 +11,10 @@
   "license": "MIT",
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "body-parser": "^1.18.3",
     "connect-mongo": "^2.0.3",
     "cookie": "^0.3.1",
     "cookie-parser": "^1.4.3",
-    "express": "^4.16.4",
+    "express": "^5.3.0",
     "express-session": "^1.15.6",
     "helmet": "^3.21.1",
     "jsonwebtoken": "^8.4.0",

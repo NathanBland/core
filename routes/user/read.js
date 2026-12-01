@@ -1,12 +1,11 @@
 const router = require('express').Router()
 const User = require('../../models/User')
 const validator = require('validator')
+const escapeFields = require('../../lib/escapeFields')
 
-router.get('/', (req, res, next) => {
+router.get('/', async (req, res, next) => {
   const pageSize = 20
-  const escpQuery = Object.assign({}, ...Object.keys(req.query).map(obKey => {
-    return {[obKey]: validator.escape(req.query[obKey])}
-  }))
+  const escpQuery = escapeFields(req.query)
   const currentPage = parseInt(escpQuery.page) > 0 ? parseInt(escpQuery.page) - 1 : 0
   const filter = escpQuery.filter || ''
   const sortBy = escpQuery.sortBy || 'username'
@@ -18,43 +17,39 @@ router.get('/', (req, res, next) => {
     username: new RegExp(filter, 'i')
   }
 
-  User.countDocuments(filterQuery)
-  .then(userCount => {
+  try {
+    const userCount = await User.countDocuments(filterQuery)
     if (currentPage * pageSize > userCount) {
       return res.status(400).json([])
     }
-    User.find(filterQuery)
-    .limit(pageSize)
-    .skip(currentPage * pageSize)
-    .sort(sortQuery)
-    .then(users => {
-      return res.status(200).json({
-        users,
-        page: escpQuery.page || 1,
-        total: userCount,
-        pageSize: pageSize
-      })
+    const users = await User.find(filterQuery)
+      .limit(pageSize)
+      .skip(currentPage * pageSize)
+      .sort(sortQuery)
+    return res.status(200).json({
+      users,
+      page: escpQuery.page || 1,
+      total: userCount,
+      pageSize: pageSize
     })
-  })
-  .catch(err => {
+  } catch (err) {
     console.log('Error finding user:', err)
     return res.status(500).json({msg: 'no user found'})
-  })
+  }
 })
 
-router.get('/:id', (req, res, next) => {
+router.get('/:id', async (req, res, next) => {
   const userId = validator.escape(req.params.id)
   if (!validator.isUUID(userId)) {
     return res.status(400).json({msg: 'Invalid ID'})
   }
-  User.findOne({_id: req.params.id})
-  .then(user => {
+  try {
+    const user = await User.findOne({_id: userId})
     return res.status(200).json(user)
-  })
-  .catch(err => {
+  } catch (err) {
     console.log('Error finding user:', err)
     return res.status(500).json({msg: 'no user found'})
-  })
+  }
 })
 
 module.exports = router

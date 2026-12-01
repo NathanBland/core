@@ -1,7 +1,6 @@
 const express = require('express')
 const helmet = require('helmet')
 const mongoose = require('mongoose')
-const bodyParser = require('body-parser')
 const cookieParser = require('cookie-parser')
 const passport = require('passport')
 const session = require('express-session')
@@ -23,7 +22,7 @@ const server = require('http').Server(app)
 
 app.use(cookieParser())
 
-app.use(bodyParser.json())
+app.use(express.json())
 
 const sessionStore = new MongoStore({
   mongooseConnection: mongoose.connection
@@ -49,6 +48,15 @@ app.use('/api', require('./routes'))
 
 app.get('/', (req, res) => {
   return res.status(200).json({msg: 'Welcome to the api'})
+})
+
+// Express 5 forwards rejected promises from async handlers here.
+app.use((err, req, res, next) => {
+  console.log('unhandled error:', err)
+  if (res.headersSent) {
+    return next(err)
+  }
+  return res.status(err.status || 500).json({msg: err.expose ? err.message : 'Internal server error'})
 })
 
 server.listen(port)
