@@ -34,6 +34,9 @@ router.post('/', async (req, res, next) => {
       token: userJwt
     })
     res.clearCookie('Authorization')
+    // passport >= 0.6: logout is async, takes a callback and regenerates the
+    // session (ends any passport session from the twitter login).
+    await new Promise((resolve, reject) => req.logout(err => err ? reject(err) : resolve()))
     return res.status(205).end()
   } catch (err) {
     console.log('err blackisting token', err)
