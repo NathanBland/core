@@ -1,10 +1,10 @@
 const mongoose = require('mongoose')
-const uuid = require('uuid/v4')
+const {randomUUID: uuid} = require('node:crypto')
 
 const Item = new mongoose.Schema({
   _id: {
     type: String,
-    default: uuid()
+    default: () => uuid()
   },
   itemType: String,
   content: mongoose.SchemaTypes.Mixed,

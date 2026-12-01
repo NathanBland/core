@@ -5,33 +5,41 @@
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "./node_modules/.bin/nodemon"
+    "dev": "nodemon server.js",
+    "start": "node server.js"
   },
   "author": "Nathan Bland",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "body-parser": "^1.18.3",
-    "connect-mongo": "^2.0.3",
-    "cookie": "^0.3.1",
-    "cookie-parser": "^1.4.3",
-    "express": "^4.16.4",
-    "express-session": "^1.15.6",
-    "helmet": "^3.21.1",
-    "jsonwebtoken": "^8.4.0",
-    "mongoose": "^5.3.9",
-    "mongoose-findorcreate": "^3.0.0",
-    "morgan": "^1.9.1",
-    "passport": "^0.4.0",
+    "connect-mongo": "^5.1.0",
+    "cookie": "^2.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "~6.20.0",
+    "mongoose": "^8.24.12",
+    "mongoose-findorcreate": "^4.0.0",
+    "morgan": "^1.12.1",
+    "passport": "^0.7.0",
     "passport-local": "^1.0.0",
-    "passport-local-mongoose": "^5.0.1",
-    "passport-oauth1": "^1.1.0",
-    "uuid": "^3.3.2",
-    "validator": "^10.9.0"
+    "passport-local-mongoose": "^9.2.1",
+    "passport-oauth1": "^1.3.0",
+    "validator": "^13.15.35"
   },
   "devDependencies": {
-    "faker": "^4.1.0",
-    "nodemon": "^1.18.6",
-    "request": "^2.88.0"
+    "@faker-js/faker": "^10.6.0",
+    "nodemon": "^3.1.14"
+  },
+  "overrides": {
+    "mongodb": "$mongodb",
+    "nodemon": {
+      "minimatch": "^11.0.8"
+    }
   }
 }

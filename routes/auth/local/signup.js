@@ -1,63 +1,27 @@
 const router = require('express').Router()
-const passport = require('passport')
-const jwt = require('jsonwebtoken')
-const cookie = require('cookie')
-
-const uuid = require('uuid/v4')
+const {randomUUID: uuid} = require('node:crypto')
 const validator = require('validator')
-const tokenSecret = process.env.tokenSecret || 'please set a real secret in proudction'
+const {setAuthCookie} = require('../../../lib/authCookie')
 
 const User = require('../../../models/User')
 const Authenticate = User.authenticate()
 
 // api/auth/local/signup
-router.post('/', (req, res, next) => {
-  const username = validator.escape(req.body.username)
-  const password = validator.escape(req.body.password)
+router.post('/', async (req, res, next) => {
+  try {
+    const username = validator.escape(req.body?.username ?? '')
+    const password = validator.escape(req.body?.password ?? '')
 
-  User.register(new User({
-    _id: uuid(),
-    username,
-    
-  }), password)
-  .then(user => {
-    return Authenticate(username, password)
-  })
-  .then(authUser => {
+    await User.register(new User({
+      _id: uuid(),
+      username
+    }), password)
+    const authUser = await Authenticate(username, password)
     if (!authUser.user) {
       return res.status(403).json({msg: 'Invalid username or password'})
     }
-    return signedJwt = new Promise((resolve, reject) => {
-      jwt.sign({
-        id: authUser.user._id,
-        username: authUser.user.username
-      }, tokenSecret, {
-        expiresIn: '48h'
-      }, (err, result) => {
-        if (err) {
-          return reject(err)
-        } else {
-          return resolve(result)
-        }
-      })
-    })
-    .then(userJwt => {
-
-      let expiresDate = new Date()
-      expiresDate = new Date(expiresDate.setHours(expiresDate.getHours() + 48))
-      const cookieOptions = {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production' ? true : false,
-        expires: expiresDate
-      }
-      res.cookie('Authorization', userJwt, cookieOptions)
-      return authUser.user.save()
-    })
-    .catch( err => {
-      throw new Error(err)
-    })
-  })
-  .then(savedUser => {
+    await setAuthCookie(res, authUser.user)
+    const savedUser = await authUser.user.save()
     return res.status(201).json({
       user: {
         id: savedUser._id,
@@ -65,11 +29,10 @@ router.post('/', (req, res, next) => {
       },
       isAuthenticated: true
     })
-  })
-  .catch(err => {
+  } catch (err) {
     console.log('err saving user:', err)
     return res.status(500).json({msg: 'Error creating user'})
-  })
+  }
 })
 
 module.exports = router
